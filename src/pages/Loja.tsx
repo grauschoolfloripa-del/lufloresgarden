@@ -112,7 +112,7 @@ function LojaHero() {
     <section className="relative h-[55vh] w-full overflow-hidden bg-cream">
       <video
         ref={videoRef}
-        className="absolute inset-0 h-full w-full object-cover blur-lg"
+        className="absolute inset-0 h-full w-full object-cover"
         src="/videos/scroll-buque-montagem.mp4"
         preload="auto"
         autoPlay muted loop playsInline
