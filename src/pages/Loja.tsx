@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react"
+import { useMemo, useState, useEffect, useRef } from "react"
 import { useParams, Link } from "react-router-dom"
 import { motion } from "framer-motion"
 import { Sparkles, Truck, HandHeart, LeafyGreen } from "lucide-react"
@@ -99,65 +99,57 @@ export default function Loja() {
 }
 
 function LojaHero() {
+  const videoRef = useRef<HTMLVideoElement>(null)
+
+  useEffect(() => {
+    const v = videoRef.current
+    if (!v) return
+    v.muted = true
+    v.play().catch(() => {})
+  }, [])
+
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-blush-50 to-cream pt-32 pb-20">
-      <div className="mx-auto max-w-7xl px-6 sm:px-8 grid gap-10 md:grid-cols-[1.2fr_1fr] md:items-center">
-        <div>
+    <section className="relative h-[55vh] w-full overflow-hidden bg-cream">
+      <video
+        ref={videoRef}
+        className="absolute inset-0 h-full w-full object-cover blur-lg"
+        src="/videos/scroll-buque-montagem.mp4"
+        preload="auto"
+        autoPlay muted loop playsInline
+        disablePictureInPicture
+      />
+      {/* Overlay escuro para melhorar legibilidade do texto */}
+      <div className="pointer-events-none absolute inset-0 bg-black/35" aria-hidden="true" />
+      {/* Gradientes nas bordas para transição suave */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/40 to-transparent" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-cream via-cream/85 to-transparent" aria-hidden="true" />
+
+      <div className="relative z-10 mx-auto flex h-full max-w-7xl items-center px-6 sm:px-8">
+        <div className="max-w-2xl">
           <motion.p
-            initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 rounded-full border border-kraft-100 bg-paper px-3 py-1 text-[11px] tracking-[0.28em] uppercase text-olive-600"
+            className="inline-flex items-center gap-2 text-[11px] tracking-[0.28em] uppercase text-cream"
           >
-            <Sparkles size={12}/> Loja Lu Flores
+            <Sparkles size={12} className="text-white/80" /> Loja Lu Flores
           </motion.p>
           <motion.h1
-            initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1 }}
-            className="mt-5 font-display text-forest-900 text-[clamp(2.6rem,6vw,4.6rem)] leading-[1.02]"
+            className="mt-4 font-display text-white text-[clamp(2.4rem,5.5vw,4rem)] leading-[1.05]"
           >
-            Flores frescas, plantas & <span className="cursive text-olive-600">presentes</span> pra qualquer motivo
+            Flores frescas, plantas & <span className="cursive text-white/95">presentes</span> pra qualquer motivo
           </motion.h1>
           <motion.p
-            initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2 }}
-            className="mt-5 text-lg text-ink-700 max-w-lg"
+            className="mt-4 text-cream/90 text-lg max-w-lg leading-relaxed"
           >
-            Escolha a categoria, agende a data de entrega e escreva um recado à mão. A Lu prepara pessoalmente cada pedido e entrega em toda Florianópolis.
+            Escolha a categoria, agende a data de entrega e escreva um recado à mão. A Lu prepara pessoalmente cada pedido.
           </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.3 }}
-            className="mt-8 flex flex-wrap items-center gap-3"
-          >
-            <Link to="/loja/buques" className="rounded-full bg-forest-900 px-5 py-3 text-sm font-semibold text-cream hover:bg-forest-700">Ver buquês</Link>
-            <Link to="/loja/plantas" className="rounded-full border border-forest-900/20 bg-paper px-5 py-3 text-sm font-semibold text-forest-900 hover:bg-blush-50">Plantas para levar pra casa</Link>
-          </motion.div>
-        </div>
-        <div className="relative">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.8, delay: 0.2 }}
-            className="grid grid-cols-2 gap-4"
-          >
-            {(["buques", "plantas", "cestas", "secos"] as ProductCategory[]).map((c, i) => (
-              <Link
-                key={c}
-                to={`/loja/${c}`}
-                className={cn(
-                  "group relative flex flex-col justify-end overflow-hidden rounded-3xl border border-kraft-100/60 bg-gradient-to-br p-5 shadow-soft h-40 md:h-44 card-lift",
-                  c === "buques" && "from-blush-100 to-blush-50",
-                  c === "plantas" && "from-[#e7efe0] to-cream",
-                  c === "cestas" && "from-kraft-100 to-cream",
-                  c === "secos" && "from-[#efe6d6] to-cream",
-                  i % 2 === 1 && "mt-6",
-                )}
-              >
-                <div className="pointer-events-none absolute inset-0 opacity-[0.08] kraft-texture" aria-hidden="true" />
-                <span className="font-display text-forest-900 text-lg leading-tight">{CATEGORY_META[c].label}</span>
-                <span className="mt-1 text-xs text-ink-700/85 line-clamp-2">{CATEGORY_META[c].blurb}</span>
-              </Link>
-            ))}
-          </motion.div>
         </div>
       </div>
     </section>
