@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand colors */
+  --color-forest-900: #2E4A3B;
+  --color-forest-700: #3d5f4d;
+  --color-olive-600: #556B2F;
+  --color-olive-500: #6b8140;
+  --color-kraft-500: #C4A482;
+  --color-kraft-300: #d9c2a4;
+  --color-kraft-100: #ecdfcd;
+  --color-wood-700: #8B5A2B;
+  --color-blush-100: #F4E3E5;
+  --color-blush-50:  #FAECEE;
+  --color-cream:     #FAF8F5;
+  --color-paper:     #FFFDF9;
+  --color-ink-900:   #1c2620;
+  --color-ink-700:   #3a4740;
+  --color-ink-500:   #6b7770;
+
+  /* Typography */
+  --font-display: "Fraunces", "Playfair Display", ui-serif, Georgia, serif;
+  --font-sans: "Nunito", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+  /* Radii */
+  --radius-xs: 0.5rem;
+  --radius-sm: 0.75rem;
+  --radius-md: 1rem;
+  --radius-lg: 1.5rem;
+  --radius-xl: 2rem;
+
+  /* Soft shadows */
+  --shadow-soft: 0 6px 24px -12px rgba(46, 74, 59, 0.18), 0 2px 8px -2px rgba(46, 74, 59, 0.06);
+  --shadow-lift: 0 20px 40px -20px rgba(46, 74, 59, 0.24), 0 8px 16px -8px rgba(46, 74, 59, 0.10);
+}
+
+/* Base */
+:root {
+  color-scheme: light;
+  background: var(--color-cream);
+  color: var(--color-ink-900);
+  font-family: var(--font-sans);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  scroll-behavior: smooth;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  background: var(--color-cream);
+}
+
+body {
+  overflow-x: hidden;
+}
+
+h1, h2, h3, .display {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--color-forest-900);
+}
+
+/* Subtle kraft paper texture used on section dividers */
+.kraft-texture {
+  background-image:
+    radial-gradient(rgba(139, 90, 43, 0.06) 1px, transparent 1px),
+    radial-gradient(rgba(139, 90, 43, 0.04) 1px, transparent 1px);
+  background-position: 0 0, 8px 8px;
+  background-size: 16px 16px;
+}
+
+/* Fine grain leaf underline used sparingly */
+.leaf-underline {
+  background-image: linear-gradient(90deg, transparent 0, var(--color-olive-500) 40%, var(--color-olive-500) 60%, transparent 100%);
+  background-repeat: no-repeat;
+  background-position: 50% 100%;
+  background-size: 44% 2px;
+  padding-bottom: 0.4rem;
+}
+
+/* Cursive accent */
+.cursive {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 400;
+}
+
+/* Card lift hover used in bento + product cards */
+.card-lift {
+  transition: transform 500ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 500ms;
+  will-change: transform;
+}
+.card-lift:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lift);
+}
+
+/* Utility: fluid section padding */
+.section-y { padding-top: clamp(3rem, 8vw, 7rem); padding-bottom: clamp(3rem, 8vw, 7rem); }
+
+/* Custom focus ring */
+:where(a, button, input, textarea, select):focus-visible {
+  outline: 2px solid var(--color-olive-600);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Marquee style used in ticker */
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.animate-marquee { animation: marquee 40s linear infinite; }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
+  .animate-marquee { animation: none; }
+}
