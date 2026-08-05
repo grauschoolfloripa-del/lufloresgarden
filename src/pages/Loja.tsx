@@ -118,10 +118,10 @@ function LojaHero() {
         autoPlay muted loop playsInline
         disablePictureInPicture
       />
-      {/* Overlay escuro para melhorar legibilidade do texto */}
-      <div className="pointer-events-none absolute inset-0 bg-black/35" aria-hidden="true" />
+      {/* Scrim claro atrás do texto — garante legibilidade mesmo se o vídeo ainda não carregou (fundo cream por baixo) */}
+      <div className="pointer-events-none absolute inset-0 bg-gradient-to-r from-cream via-cream/85 to-transparent md:from-cream md:via-cream/70 md:to-transparent" aria-hidden="true" />
       {/* Gradientes nas bordas para transição suave */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-32 bg-gradient-to-b from-black/40 to-transparent" aria-hidden="true" />
+      <div className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-cream/70 to-transparent" aria-hidden="true" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-cream via-cream/85 to-transparent" aria-hidden="true" />
 
       <div className="relative z-10 mx-auto flex h-full max-w-7xl items-center px-6 sm:px-8">
@@ -130,23 +130,23 @@ function LojaHero() {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 text-[11px] tracking-[0.28em] uppercase text-cream"
+            className="inline-flex items-center gap-2 text-[11px] tracking-[0.28em] uppercase text-olive-600"
           >
-            <Sparkles size={12} className="text-white/80" /> Loja Lu Flores
+            <Sparkles size={12} className="text-olive-600" /> Loja Lu Flores
           </motion.p>
           <motion.h1
             initial={{ opacity: 0, y: 24 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1 }}
-            className="mt-4 font-display text-white text-[clamp(2.4rem,5.5vw,4rem)] leading-[1.05]"
+            className="mt-4 font-display text-forest-900 text-[clamp(2.4rem,5.5vw,4rem)] leading-[1.05]"
           >
-            Flores frescas, plantas & <span className="cursive text-white/95">presentes</span> pra qualquer motivo
+            Flores frescas, plantas & <span className="cursive text-olive-600">presentes</span> pra qualquer motivo
           </motion.h1>
           <motion.p
             initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2 }}
-            className="mt-4 text-cream/90 text-lg max-w-lg leading-relaxed"
+            className="mt-4 text-ink-700 text-lg max-w-lg leading-relaxed"
           >
             Escolha a categoria, agende a data de entrega e escreva um recado à mão. A Lu prepara pessoalmente cada pedido.
           </motion.p>
