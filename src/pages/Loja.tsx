@@ -1,5 +1,5 @@
 import { useMemo, useState, useEffect, useRef } from "react"
-import { useParams, Link } from "react-router-dom"
+import { useParams } from "react-router-dom"
 import { motion } from "framer-motion"
 import { Sparkles, Truck, HandHeart, LeafyGreen } from "lucide-react"
 import ProductCard from "../components/ProductCard"
